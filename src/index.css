@@ -362,7 +362,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .hero-tech { display: block; padding-bottom: 22px; }
   .hero-tech-label { display: block; margin-bottom: 8px; }
   .hero-footnote { flex-wrap: wrap; margin-top: 32px; }
-  .photo-float { width: min(68vw, 270px); margin: 54px 0 0 auto; }
+  .photo-float { width: min(56vw, 220px); margin: 40px 0 0 auto; }
   .section-block, .contact-section { padding: 64px 0; }
   .section-heading { display: block; }
   .section-heading-copy { margin-top: 32px; }
@@ -390,6 +390,80 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .modal-copy { padding: 24px 18px; }
   .modal-detail-grid { grid-template-columns: 1fr; }
   .custom-cursor-dot, .custom-cursor-ring { display: none; }
+}
+
+/* Boot-style loader */
+.boot-loader { position: fixed; inset: 0; z-index: 200; overflow: hidden; padding: 24px; background: #0E0E10; color: #D9D4C7; font-family: var(--font-mono); font-size: 13px; }
+.boot-loader pre { margin: 0; font-family: inherit; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+.boot-ok { color: #55D68F; }
+.boot-caret { display: inline-block; width: 8px; height: 1em; vertical-align: text-bottom; background: #FF7A4D; animation: caret-blink 1s steps(2, start) infinite; }
+.boot-skip { position: absolute; right: 24px; bottom: 20px; margin: 0; color: #6B665A; font-size: 11px; animation: caret-blink 1.6s steps(2, start) infinite; }
+
+/* Breadcrumb brand + label tweaks */
+.brand-path { font-family: var(--font-mono); font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.desktop-nav a { font-family: var(--font-mono); font-size: 12.5px; }
+.eyebrow { text-transform: none; font-size: 12px; }
+.hero-copy h1 > span:not(:last-child), .about-heading > span:not(:last-child) { margin-right: .22em; }
+.about-heading > span { display: inline-block; }
+.commit-hash { margin-right: 8px; color: #F5B841; text-transform: none; }
+.commit-head { margin-right: 8px; color: var(--accent-2); text-transform: none; }
+
+/* GitHub */
+.gh-stats { margin-top: 48px; }
+.gh-stat { grid-column: span 3; display: grid; gap: 4px; padding: 22px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-card); transition: border-color 180ms ease, transform 180ms ease; }
+.gh-stat:hover { border-color: var(--accent); transform: translateY(-2px); }
+.gh-stat svg { color: var(--accent); font-size: 18px; }
+.gh-stat strong { margin-top: 8px; font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.8rem); letter-spacing: -.04em; line-height: 1; }
+.gh-stat span { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.gh-detail { margin-top: 24px; align-items: start; }
+.gh-card { min-width: 0; padding: 22px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-card); }
+.gh-graph { grid-column: span 8; }
+.gh-langs { grid-column: span 4; }
+.gh-card-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 18px; color: var(--accent); font-family: var(--font-mono); font-size: 11px; }
+.gh-card-head a { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); text-decoration: none; }
+.gh-card-head a:hover { color: var(--accent); }
+.gh-card-head span:last-child:not(:first-child) { color: var(--muted); }
+.gh-graph-scroll { overflow-x: auto; }
+.gh-graph-scroll img { width: 100%; min-width: 620px; height: auto; }
+.gh-langs ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.gh-langs li > div { display: flex; justify-content: space-between; font-size: 13px; }
+.gh-langs li > div span:last-child { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.gh-bar { display: block; height: 4px; margin-top: 6px; background: var(--border); }
+.gh-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.gh-empty { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* Blog */
+.blog-section .section-heading-copy p { color: var(--muted); }
+.blog-all { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--accent); font-family: var(--font-mono); font-size: 12px; text-decoration: none; }
+.blog-list { grid-column: 1 / -1; margin: 48px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.blog-item { position: relative; display: grid; grid-template-columns: 170px 1fr auto 32px; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); color: inherit; text-decoration: none; transition: padding 200ms ease; }
+a.blog-item:hover { padding-left: 10px; }
+a.blog-item:hover h3, a.blog-item:hover .blog-arrow { color: var(--accent); }
+.blog-meta { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.blog-copy h3 { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.4rem); letter-spacing: -.03em; transition: color 160ms ease; }
+.blog-copy p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.blog-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.blog-tags span { padding: 3px 8px; border: 1px solid var(--border); color: var(--muted); font-family: var(--font-mono); font-size: 10px; white-space: nowrap; }
+.blog-arrow { color: var(--muted); font-size: 18px; transition: color 160ms ease; }
+div.blog-item .blog-arrow { opacity: .35; }
+
+@media (max-width: 900px) {
+  .gh-stat { grid-column: span 6; }
+  .gh-graph, .gh-langs { grid-column: 1 / -1; }
+  .blog-item { grid-template-columns: 1fr auto; gap: 8px 16px; }
+  .blog-meta { grid-column: 1 / -1; }
+  .blog-tags { grid-column: 1; justify-content: flex-start; }
+  .blog-arrow { grid-column: 2; grid-row: 2 / span 2; }
+}
+@media (max-width: 640px) {
+  .gh-stats, .gh-detail { gap: 12px; }
+  .gh-stat { padding: 16px; }
+  .gh-card { padding: 16px; }
+  .blog-list { margin-top: 32px; }
+  .boot-loader { padding: 16px; font-size: 11.5px; }
+  .boot-skip { right: 16px; }
+  .brand-path { font-size: 14px; }
+  .site-nav { gap: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
