@@ -30,15 +30,15 @@ export const photo = new URL('../data/My.png', import.meta.url).href;
 export const easeOut = motionEase;
 export const navItems = [['Experience', '#experience'], ['Projects', '#work'], ['Stack', '#stack'], ['GitHub', '#github'], ['Blog', '#blog'], ['Contact', '#contact']];
 export const heroScenes = [
-  { id: 'identity', label: '01 / Himanshu Yadav', headline: [['Himanshu', false], ['Yadav', true]], role: 'Full-Stack & AI Developer', intro: 'I build thoughtful digital products, intelligent systems, and automation that make work clearer.', tech: ['React', 'Next.js', 'Node.js', 'Python', 'AI Systems'], background: 'radial-gradient(circle at 78% 34%, color-mix(in srgb, var(--hero-accent) 18%, transparent), transparent 28%), linear-gradient(135deg, var(--hero-bg), color-mix(in srgb, var(--hero-bg) 78%, var(--hero-accent-2) 8%))' },
-  { id: 'scroll', label: '02 / Scroll', headline: [['I build', false], ['useful products.', true]], role: 'Product Engineer', intro: 'Fast interfaces and dependable product systems built around the people who use them.', tech: ['React', 'Next.js', 'TypeScript', 'Product Systems', 'UX'], background: 'radial-gradient(circle at 22% 68%, color-mix(in srgb, var(--hero-accent-2) 18%, transparent), transparent 32%), linear-gradient(135deg, color-mix(in srgb, var(--hero-bg) 88%, var(--hero-accent) 7%), var(--hero-bg))' },
-  { id: 'details', label: '03 / Details', headline: [['I make work', false], ['move smarter.', true]], role: 'AI Engineer', intro: 'Intelligent workflows that connect tools, remove repetition, and turn signals into useful action.', tech: ['Python', 'FastAPI', 'Generative AI', 'RAG', 'Automation'], background: 'radial-gradient(circle at 74% 72%, color-mix(in srgb, var(--hero-accent) 15%, transparent), transparent 30%), linear-gradient(135deg, var(--hero-bg), color-mix(in srgb, var(--hero-bg) 82%, var(--hero-accent-2) 10%))' },
+  { id: 'identity', label: '01 / Himanshu Yadav', headline: [['Himanshu', false], ['Yadav', true]], role: 'Full-Stack & AI Developer', intro: 'I design and build web products, AI tools, and automations that make everyday work simpler.', tech: ['React', 'Next.js', 'Node.js', 'Python', 'AI Systems'], background: 'radial-gradient(circle at 78% 34%, color-mix(in srgb, var(--hero-accent) 18%, transparent), transparent 28%), linear-gradient(135deg, var(--hero-bg), color-mix(in srgb, var(--hero-bg) 78%, var(--hero-accent-2) 8%))' },
+  { id: 'scroll', label: '02 / Scroll', headline: [['I build', false], ['useful products.', true]], role: 'Product Engineer', intro: 'Fast, dependable interfaces designed around the people who use them.', tech: ['React', 'Next.js', 'TypeScript', 'Product Systems', 'UX'], background: 'radial-gradient(circle at 22% 68%, color-mix(in srgb, var(--hero-accent-2) 18%, transparent), transparent 32%), linear-gradient(135deg, color-mix(in srgb, var(--hero-bg) 88%, var(--hero-accent) 7%), var(--hero-bg))' },
+  { id: 'details', label: '03 / Details', headline: [['I help work', false], ['run smarter.', true]], role: 'AI Engineer', intro: 'AI workflows that connect your tools, remove repetitive tasks, and turn data into action.', tech: ['Python', 'FastAPI', 'Generative AI', 'RAG', 'Automation'], background: 'radial-gradient(circle at 74% 72%, color-mix(in srgb, var(--hero-accent) 15%, transparent), transparent 30%), linear-gradient(135deg, var(--hero-bg), color-mix(in srgb, var(--hero-bg) 82%, var(--hero-accent-2) 10%))' },
 ];
 export const workflow = [
-  ['01', 'Plan', 'Make the problem legible before choosing the tools.', 'compass'],
-  ['02', 'Build', 'Turn the sharpest idea into a useful, testable system.', 'brackets'],
-  ['03', 'Ship', 'Put the work in people’s hands with a clear path to value.', 'rocket'],
-  ['04', 'Iterate', 'Listen to the signal, then improve what matters most.', 'refresh'],
+  ['01', 'Plan', 'Understand the problem before choosing the tools.', 'compass'],
+  ['02', 'Build', 'Turn the best idea into a working, testable system.', 'brackets'],
+  ['03', 'Ship', 'Get it into people’s hands with a clear path to value.', 'rocket'],
+  ['04', 'Iterate', 'Learn from real usage and improve what matters most.', 'refresh'],
 ];
 export const techGroups = [
   { title: 'Frontend', items: [['React', SiReact], ['Next.js', SiNextdotjs], ['JavaScript', SiJavascript], ['TypeScript', SiTypescript], ['Tailwind CSS', SiTailwindcss]] },
@@ -48,15 +48,15 @@ export const techGroups = [
   { title: 'DevOps & Tools', items: [['Docker', SiDocker], ['Git', SiGit], ['CI/CD', FiBox], ['Linux', SiLinux], ['n8n', FiBox]] },
 ];
 export const projectFeatures = {
-  'ats-score-analyzer': ['Compare a resume to a target role', 'Surface missing skills', 'Generate actionable next steps'],
-  'automation-router': ['Route triggers across multiple channels', 'Connect business tools through APIs', 'Run workflows in Docker'],
-  'crypto-tracker': ['Track live market prices', 'Review trends and sentiment', 'Save personal watchlists'],
-  'weather-dashboard': ['See location-aware forecasts', 'Review historical context', 'Get weather alerts'],
+  'ats-score-analyzer': ['Compare a resume with a target role', 'Highlight missing skills', 'Suggest clear next steps'],
+  'automation-router': ['Route triggers across multiple channels', 'Connect business tools through APIs', 'Run every workflow in Docker'],
+  'crypto-tracker': ['Track live market prices', 'Follow trends and sentiment', 'Save personal watchlists'],
+  'weather-dashboard': ['See location-aware forecasts', 'Compare with historical data', 'Get severe-weather alerts'],
 };
 export const aboutSkills = [
-  ['Full-Stack Development', 'React, Next.js, Node.js, and Python products.', 'brackets'],
+  ['Full-Stack Development', 'Web apps built with React, Next.js, Node.js, and Python.', 'brackets'],
   ['AI & Agents', 'Generative AI, RAG, LLMs, and agentic workflows.', 'compass'],
-  ['Automation & DevOps', 'APIs, Docker, CI/CD, and systems that ship.', 'rocket'],
+  ['Automation & DevOps', 'APIs, Docker, CI/CD, and pipelines that ship reliably.', 'rocket'],
 ];
 
 export function Icon({ name, size = 18 }) {
@@ -170,10 +170,10 @@ export function projectCategory(project) {
 }
 
 export const projectImpact = {
-  'ats-score-analyzer': 'Turns a long resume review into a clear next step.',
+  'ats-score-analyzer': 'Turns a long resume review into clear next steps.',
   'automation-router': 'One routing layer for everyday business workflows.',
-  'crypto-tracker': 'Market context that is easier to act on at a glance.',
-  'weather-dashboard': 'Forecasts and alerts shaped around the place you are in.',
+  'crypto-tracker': 'Market data that is easy to read and act on at a glance.',
+  'weather-dashboard': 'Forecasts and alerts tailored to where you are.',
 };
 
 export function ProjectCard({ project, index, onOpen }) {
@@ -185,13 +185,13 @@ export function ProjectCard({ project, index, onOpen }) {
 export function ProjectModal({ project, onClose }) {
   useEffect(() => { if (!project) return undefined; const closeOnEscape = (event) => { if (event.key === 'Escape') onClose(); }; document.body.style.overflow = 'hidden'; window.addEventListener('keydown', closeOnEscape); return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', closeOnEscape); }; }, [project, onClose]);
   if (!project) return null;
-  return <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.currentTarget === event.target) onClose(); }}><motion.div className="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-study-title" initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 14, scale: 0.98 }}><button className="modal-close" type="button" onClick={onClose} aria-label="Close case study"><Icon name="close" /></button><img src={project.imageUrl} alt="" /><div className="modal-copy"><span className="eyebrow">Case study / {projectCategory(project)}</span><h2 id="case-study-title">{project.title}</h2><p>{project.description}</p><div className="modal-detail-grid"><div><span>Problem</span><strong>Make a complex workflow easier to understand and use.</strong></div><div><span>Solution</span><strong>A focused product surface with useful automation under the hood.</strong></div><div><span>Stack</span><strong>{project.technologies.join(' · ')}</strong></div><div><span>Result</span><strong>{projectImpact[project.id] ?? 'A practical system built for repeat use.'}</strong></div></div><div className="project-actions modal-actions"><a href={project.liveUrl} target="_blank" rel="noreferrer">Open live <Icon name="external" size={14} /></a><a href={project.repoUrl} target="_blank" rel="noreferrer">View GitHub <Icon name="external" size={14} /></a></div></div></motion.div></motion.div>;
+  return <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.currentTarget === event.target) onClose(); }}><motion.div className="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-study-title" initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 14, scale: 0.98 }}><button className="modal-close" type="button" onClick={onClose} aria-label="Close case study"><Icon name="close" /></button><img src={project.imageUrl} alt="" /><div className="modal-copy"><span className="eyebrow">Case study / {projectCategory(project)}</span><h2 id="case-study-title">{project.title}</h2><p>{project.description}</p><div className="modal-detail-grid"><div><span>Problem</span><strong>Make a complex task easier to understand and act on.</strong></div><div><span>Solution</span><strong>A focused interface with smart automation under the hood.</strong></div><div><span>Stack</span><strong>{project.technologies.join(' · ')}</strong></div><div><span>Result</span><strong>{projectImpact[project.id] ?? 'A practical system built for repeat use.'}</strong></div></div><div className="project-actions modal-actions"><a href={project.liveUrl} target="_blank" rel="noreferrer">Open live <Icon name="external" size={14} /></a><a href={project.repoUrl} target="_blank" rel="noreferrer">View GitHub <Icon name="external" size={14} /></a></div></div></motion.div></motion.div>;
 }
 
 export function ContactSection() {
   const [toast, setToast] = useState('');
   const copyEmail = async () => { try { await navigator.clipboard.writeText(profile.email); setToast('Copied!'); } catch { setToast('Copy failed — use the email link'); } window.setTimeout(() => setToast(''), 2200); };
-  return <section id="contact" className="contact-section contact-section-polished"><div className="page-grid contact-grid"><Reveal className="contact-copy"><span className="eyebrow">~/contact</span><h2>Let’s build<br /><span className="gradient-text">something</span><br />together.</h2><p className="contact-intro">Have a product idea, an AI workflow, or a frontend that needs more clarity? I’d love to hear what you’re working on.</p><p className="availability-note"><span className="status-dot" />Open to freelance and full-time roles</p><div className="contact-details"><a href={`mailto:${profile.email}`} onClick={() => trackEvent('Contact', { destination: 'email' })}>{profile.email}</a><button type="button" className="copy-email" onClick={copyEmail}>Copy email</button><span>{profile.location}</span></div><div className="contact-links"><a className="contact-card" href={`mailto:${profile.email}`} aria-label="Email Himanshu"><span className="contact-card-icon">@</span><span>Email</span><span className="contact-card-arrow" aria-hidden="true">↗</span></a><a className="contact-card" href={profile.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><span className="contact-card-icon">in</span><span>LinkedIn</span><span className="contact-card-arrow" aria-hidden="true">↗</span></a><a className="contact-card" href={profile.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub profile"><span className="contact-card-icon">GH</span><span>GitHub</span><span className="contact-card-arrow" aria-hidden="true">↗</span></a><a className="contact-card" href={profile.resumeUrl} target="_blank" rel="noreferrer" aria-label="Download resume" onClick={() => trackEvent('Resume click')}><span className="contact-card-icon">CV</span><span>Resume</span><span className="contact-card-arrow" aria-hidden="true">↗</span></a></div></Reveal><Reveal delay={0.08} className="contact-form-wrap"><ContactForm /></Reveal></div>{toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}</section>;
+  return <section id="contact" className="contact-section contact-section-polished"><div className="page-grid contact-grid"><Reveal className="contact-copy"><span className="eyebrow">~/contact</span><h2>Let’s build<br /><span className="gradient-text">something</span><br />together.</h2><p className="contact-intro">Have a product idea, an AI workflow to automate, or a frontend that needs polish? I’d love to hear what you’re working on.</p><p className="availability-note"><span className="status-dot" />Open to freelance projects and full-time roles</p><div className="contact-details"><a href={`mailto:${profile.email}`} onClick={() => trackEvent('Contact', { destination: 'email' })}>{profile.email}</a><button type="button" className="copy-email" onClick={copyEmail}>Copy email</button><span>{profile.location}</span></div><div className="contact-links"><a className="contact-card" href={`mailto:${profile.email}`} aria-label="Email Himanshu"><span className="contact-card-icon">@</span><span>Email</span><span className="contact-card-arrow" aria-hidden="true">↗</span></a><a className="contact-card" href={profile.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><span className="contact-card-icon">in</span><span>LinkedIn</span><span className="contact-card-arrow" aria-hidden="true">↗</span></a><a className="contact-card" href={profile.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub profile"><span className="contact-card-icon">GH</span><span>GitHub</span><span className="contact-card-arrow" aria-hidden="true">↗</span></a><a className="contact-card" href={profile.resumeUrl} target="_blank" rel="noreferrer" aria-label="Download resume" onClick={() => trackEvent('Resume click')}><span className="contact-card-icon">CV</span><span>Resume</span><span className="contact-card-arrow" aria-hidden="true">↗</span></a></div></Reveal><Reveal delay={0.08} className="contact-form-wrap"><ContactForm /></Reveal></div>{toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}</section>;
 }
 
 function commitHash(input) {

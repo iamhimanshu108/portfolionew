@@ -84,7 +84,7 @@ export function GitHubPage() {
   return <section id="github" className="section-block github-section">
     <div className="page-grid section-heading">
       <Reveal><span className="eyebrow">~/github</span><h2>Shipping in<br /><span className="gradient-text">public.</span></h2></Reveal>
-      <Reveal delay={0.08} className="section-heading-copy"><p>Live numbers from my GitHub profile, plus a year of contributions.</p></Reveal>
+      <Reveal delay={0.08} className="section-heading-copy"><p>Live stats from my GitHub profile and a year of contributions.</p></Reveal>
     </div>
     <div className="page-grid gh-stats">
       {stats.map(([value, label, Icon], i) => <Reveal key={label} delay={i * 0.05} className="gh-stat">
@@ -100,7 +100,7 @@ export function GitHubPage() {
       </Reveal>
       <Reveal delay={0.08} className="gh-card gh-langs">
         <div className="gh-card-head"><span>Top languages</span><span>by repo</span></div>
-        {langs.length ? <ul>{langs.map(([name, pct]) => <li key={name}><div><span>{name}</span><span>{pct}%</span></div><span className="gh-bar"><span style={{ width: `${pct}%` }} /></span></li>)}</ul> : <p className="gh-empty">{error ? 'GitHub is busy right now. Check back in a minute.' : 'Loading from GitHub…'}</p>}
+        {langs.length ? <ul>{langs.map(([name, pct]) => <li key={name}><div><span>{name}</span><span>{pct}%</span></div><span className="gh-bar"><span style={{ width: `${pct}%` }} /></span></li>)}</ul> : <p className="gh-empty">{error ? 'GitHub is busy right now. Please check back in a minute.' : 'Loading from GitHub…'}</p>}
       </Reveal>
     </div>
   </section>;
@@ -112,7 +112,7 @@ export function BlogPage() {
   return <section id="blog" className="section-block blog-section">
     <div className="page-grid section-heading">
       <Reveal><span className="eyebrow">~/blog</span><h2>Notes &amp;<br /><span className="gradient-text">writing.</span></h2></Reveal>
-      <Reveal delay={0.08} className="section-heading-copy"><p>Things I learn while building with AI, automation and the web.</p>{blogUrl && <a className="blog-all" href={blogUrl} target="_blank" rel="noreferrer">Read all posts <FiArrowUpRight /></a>}</Reveal>
+      <Reveal delay={0.08} className="section-heading-copy"><p>What I learn while building with AI, automation, and the web.</p>{blogUrl && <a className="blog-all" href={blogUrl} target="_blank" rel="noreferrer">Read all posts <FiArrowUpRight /></a>}</Reveal>
     </div>
     <div className="page-grid">
       <ul className="blog-list">

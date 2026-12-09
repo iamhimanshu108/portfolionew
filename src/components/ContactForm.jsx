@@ -20,9 +20,9 @@ export function ContactForm() {
   const [status, setStatus] = useState({ type: 'idle', message: '' });
 
   const errors = useMemo(() => ({
-    name: values.name.trim() ? '' : 'Tell me your name.',
-    email: emailPattern.test(values.email.trim()) ? '' : 'Add a valid email address.',
-    message: values.message.trim() ? '' : 'Add a short message so I know how to help.',
+    name: values.name.trim() ? '' : 'Please enter your name.',
+    email: emailPattern.test(values.email.trim()) ? '' : 'Please enter a valid email address.',
+    message: values.message.trim() ? '' : 'Please add a short message so I know how I can help.',
   }), [values]);
   const isValid = !errors.name && !errors.email && !errors.message && !values.website;
 
@@ -63,7 +63,7 @@ export function ContactForm() {
       window.localStorage.setItem('hky-last-contact-submit', String(now));
       setStatus({ type: 'success', message: "Thanks, I'll reply within 24 hours." });
     } catch {
-      setStatus({ type: 'error', message: 'I could not send that yet. Please try again or email me directly.' });
+      setStatus({ type: 'error', message: 'Your message couldn’t be sent. Please try again or email me directly.' });
     }
   };
 
@@ -77,7 +77,7 @@ export function ContactForm() {
     <label className="field"><input name="subject" value={values.subject} onChange={update} placeholder=" " /><span>Subject <em>(optional)</em></span></label>
     <label className="field"><textarea name="message" value={values.message} onChange={update} onBlur={() => setTouched((current) => ({ ...current, message: true }))} required rows="5" maxLength={maxMessageLength} placeholder=" " aria-invalid={Boolean(touched.message && errors.message)} aria-describedby={touched.message && errors.message ? 'message-error' : 'message-count'} /><span>Message</span><small id="message-count" className="character-count">{values.message.length}/{maxMessageLength}</small>{touched.message && errors.message && <small id="message-error" className="field-error">{errors.message}</small>}</label>
     <label className="honeypot">Website<input name="website" value={values.website} onChange={update} tabIndex="-1" autoComplete="off" /></label>
-    <button className="button-base button-primary form-submit" type="submit" disabled={!isValid || status.type === 'loading'}>{status.type === 'loading' ? <><FiLoader className="button-spinner" aria-hidden="true" /> Sending…</> : <>Send enquiry <span className="button-arrow" aria-hidden="true">→</span></>}</button>
+    <button className="button-base button-primary form-submit" type="submit" disabled={!isValid || status.type === 'loading'}>{status.type === 'loading' ? <><FiLoader className="button-spinner" aria-hidden="true" /> Sending…</> : <>Send message <span className="button-arrow" aria-hidden="true">→</span></>}</button>
     {status.type === 'error' && <p className="form-status error" role="alert" aria-live="assertive">{status.message} <button type="button" className="retry-link" onClick={() => setStatus({ type: 'idle', message: '' })}>Try again</button></p>}
   </form>;
 }
