@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { FiArrowUpRight, FiBookOpen, FiGitBranch, FiStar, FiUsers } from 'react-icons/fi';
 import { profile } from '../../data/profileData.js';
-import { blogUrl, posts } from '../../data/blogData.js';
+import { blogLinks, posts as fallbackPosts } from '../../data/blogData.js';
 import * as UI from '../portfolio-primitives.jsx';
 
 const { Reveal } = UI;
@@ -108,26 +108,43 @@ export function GitHubPage() {
 
 /* ---------- Blog section ---------- */
 
+const formatDate = (iso) => (iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Coming soon');
+
+function useBlogPosts() {
+  const [posts, setPosts] = useState(fallbackPosts);
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/posts')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => { if (alive && data?.posts?.length) setPosts(data.posts.slice(0, 6)); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  return posts;
+}
+
 export function BlogPage() {
+  const posts = useBlogPosts();
   return <section id="blog" className="section-block blog-section">
     <div className="page-grid section-heading">
       <Reveal><span className="eyebrow">~/blog</span><h2>Notes &amp;<br /><span className="gradient-text">writing.</span></h2></Reveal>
-      <Reveal delay={0.08} className="section-heading-copy"><p>What I learn while building with AI, automation, and the web.</p>{blogUrl && <a className="blog-all" href={blogUrl} target="_blank" rel="noreferrer">Read all posts <FiArrowUpRight /></a>}</Reveal>
+      <Reveal delay={0.08} className="section-heading-copy"><p>What I learn while building with AI, automation, and the web.</p>{blogLinks.length > 0 && <span className="blog-all-links">{blogLinks.map((l) => <a key={l.url} className="blog-all" href={l.url} target="_blank" rel="noreferrer">{l.label} <FiArrowUpRight /></a>)}</span>}</Reveal>
     </div>
     <div className="page-grid">
-      <ul className="blog-list">
+      {posts.length === 0 && <Reveal className="blog-empty"><p>First posts are on the way. <a href={blogLinks[0]?.url} target="_blank" rel="noreferrer">Subscribe on Substack <FiArrowUpRight /></a></p></Reveal>}
+      {posts.length > 0 && <ul className="blog-list">
         {posts.map((post, i) => {
           const Tag = post.url ? 'a' : 'div';
           return <li key={post.id}><Reveal delay={i * 0.05}>
             <Tag className="blog-item" {...(post.url ? { href: post.url, target: '_blank', rel: 'noreferrer' } : {})}>
-              <span className="blog-meta">{post.date} · {post.readTime}</span>
-              <div className="blog-copy"><h3>{post.title}</h3><p>{post.summary}</p></div>
+              <span className="blog-meta">{post.date || formatDate(post.isoDate)}{post.readTime ? ` · ${post.readTime}` : ''}</span>
+              <div className="blog-copy"><h3>{post.title}</h3>{post.summary && <p>{post.summary}</p>}</div>
               <span className="blog-tags">{post.tags.map((t) => <span key={t}>{t}</span>)}</span>
               <span className="blog-arrow" aria-hidden="true"><FiArrowUpRight /></span>
             </Tag>
           </Reveal></li>;
         })}
-      </ul>
+      </ul>}
     </div>
   </section>;
 }
