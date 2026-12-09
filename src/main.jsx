@@ -6,7 +6,7 @@ import { FiArrowUpRight } from 'react-icons/fi';
 import { profile } from '../data/profileData.js';
 import { cn } from './lib/cn.js';
 import { BootLoader } from './sections/ExtraSections.jsx';
-import { RefAbout, RefBlog, RefContact, RefExperience, RefFooter, RefGitHub, RefHero, RefProjects, RefStack } from './sections/RefSections.jsx';
+import { ScrambleHover, RefAbout, RefBlog, RefContact, RefExperience, RefFooter, RefGitHub, RefHero, RefProjects, RefStack } from './sections/RefSections.jsx';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import './ref.css';
@@ -26,7 +26,7 @@ function App() {
     <header className={cn('r-nav', scrolled && 'is-scrolled', menuOpen && 'is-open')}>
       <nav className="r-nav-inner" aria-label="Main navigation">
         <a href="#home" className="r-brand" onClick={() => setMenuOpen(false)}>~/himanshu</a>
-        <div className="r-nav-links">{navItems.map(([label, href]) => <a className={cn(active === href.slice(1) && 'is-active')} key={href} href={href}>{label}</a>)}</div>
+        <div className="r-nav-links">{navItems.map(([label, href]) => <a className={cn(active === href.slice(1) && 'is-active')} key={href} href={href}><ScrambleHover text={label} /></a>)}</div>
         <div className="r-nav-actions">
           <button className="r-icon-btn" type="button" onClick={() => setDark((value) => !value)} aria-label={`Switch to ${dark ? 'light' : 'dark'} mode`} aria-pressed={dark}><ThemeIcon dark={dark} /></button>
           <a className="r-btn r-btn-dark r-nav-cta" href={profile.resumeUrl} target="_blank" rel="noreferrer">Resume <FiArrowUpRight /></a>

@@ -57,6 +57,27 @@ export function ScrambleLabel({ text }) {
   return <span ref={ref} className="r-label" aria-label={text}><span aria-hidden="true">{out.map(([c, s], i) => (s ? <em key={i}>{c}</em> : c))}</span></span>;
 }
 
+export function ScrambleHover({ text }) {
+  const [out, setOut] = useState(null);
+  const raf = useRef(0);
+  const reduce = useReducedMotion();
+  const start = () => {
+    if (reduce) return;
+    cancelAnimationFrame(raf.current);
+    let t0;
+    const step = (t) => {
+      if (!t0) t0 = t;
+      const p = Math.min(1, (t - t0) / 420);
+      const fixed = Math.floor(p * text.length);
+      setOut([...text].map((c, i) => (i < fixed || c === ' ' ? [c, false] : [glyphs[Math.floor(Math.random() * glyphs.length)], true])));
+      if (p < 1) raf.current = requestAnimationFrame(step); else setOut(null);
+    };
+    raf.current = requestAnimationFrame(step);
+  };
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  return <span className="r-scramble" onMouseEnter={start} onFocus={start} aria-label={text}><span aria-hidden="true">{out ? out.map(([c, s], i) => (s ? <em key={i}>{c}</em> : c)) : text}</span></span>;
+}
+
 function SectionHead({ path, title, sub, action }) {
   return <div className="r-head">
     <BlurIn className="r-head-copy"><ScrambleLabel text={`~/${path}`} /><h2>{title}</h2>{sub && <p>{sub}</p>}</BlurIn>

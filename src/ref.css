@@ -285,3 +285,8 @@ a.r-post:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
   .r-footer .r-top-btn { order: -1; justify-self: auto; }
   .r-footer .r-wrap > span { order: 2; }
 }
+
+/* nav: no bottom line, matrix-style scramble on hover */
+.r-nav, .r-nav.is-scrolled, .r-nav.is-open { border-bottom-color: transparent; }
+.r-scramble { display: inline-block; font-variant-numeric: tabular-nums; }
+.r-scramble em { color: var(--r-blue); font-family: var(--font-mono); font-style: normal; font-size: .95em; }
