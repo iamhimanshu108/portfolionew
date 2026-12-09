@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { FiCheck, FiLoader } from 'react-icons/fi';
+import { FiArrowUpRight, FiCheck, FiLoader } from 'react-icons/fi';
 import { motionDuration, motionEase } from '../lib/animation.js';
 
 const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
+// Web3Forms access keys are public by design (they only allow sending to the owner's inbox).
+const web3formsKey = import.meta.env.VITE_WEB3FORMS_KEY;
 const maxMessageLength = 1200;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -50,6 +52,15 @@ export function ContactForm() {
     const payload = { name: values.name.trim(), email: values.email.trim(), subject: values.subject.trim(), message: values.message.trim() };
 
     try {
+      if (web3formsKey) {
+        const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ access_key: web3formsKey, subject: payload.subject || `Portfolio message from ${payload.name}`, from_name: 'iamhimanshu.in', name: payload.name, email: payload.email, message: payload.message, botcheck: '' }) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.success === false) throw new Error('Form submission failed');
+        window.localStorage.setItem('hky-last-contact-submit', String(now));
+        setStatus({ type: 'success', message: "Thanks, I'll reply within 24 hours." });
+        return;
+      }
+
       if (!endpoint) {
         const mailto = `mailto:iamhimanshu.in1@gmail.com?subject=${encodeURIComponent(payload.subject || `Message from ${payload.name}`)}&body=${encodeURIComponent(`${payload.message}\n\nReply to: ${payload.email}`)}`;
         window.localStorage.setItem('hky-last-contact-submit', String(now));
@@ -77,7 +88,7 @@ export function ContactForm() {
     <label className="field"><input name="subject" value={values.subject} onChange={update} placeholder=" " /><span>Subject <em>(optional)</em></span></label>
     <label className="field"><textarea name="message" value={values.message} onChange={update} onBlur={() => setTouched((current) => ({ ...current, message: true }))} required rows="5" maxLength={maxMessageLength} placeholder=" " aria-invalid={Boolean(touched.message && errors.message)} aria-describedby={touched.message && errors.message ? 'message-error' : 'message-count'} /><span>Message</span><small id="message-count" className="character-count">{values.message.length}/{maxMessageLength}</small>{touched.message && errors.message && <small id="message-error" className="field-error">{errors.message}</small>}</label>
     <label className="honeypot">Website<input name="website" value={values.website} onChange={update} tabIndex="-1" autoComplete="off" /></label>
-    <button className="button-base button-primary form-submit" type="submit" disabled={!isValid || status.type === 'loading'}>{status.type === 'loading' ? <><FiLoader className="button-spinner" aria-hidden="true" /> Sending…</> : <>Send message <span className="button-arrow" aria-hidden="true">→</span></>}</button>
+    <button className="button-base button-primary form-submit" type="submit" disabled={!isValid || status.type === 'loading'}>{status.type === 'loading' ? <><FiLoader className="button-spinner" aria-hidden="true" /> Sending…</> : <>Send message <FiArrowUpRight aria-hidden="true" /></>}</button>
     {status.type === 'error' && <p className="form-status error" role="alert" aria-live="assertive">{status.message} <button type="button" className="retry-link" onClick={() => setStatus({ type: 'idle', message: '' })}>Try again</button></p>}
   </form>;
 }
