@@ -12,12 +12,11 @@ import './index.css';
 function App() {
   const [isLoading, setIsLoading] = useState(() => sessionStorage.getItem('hky-booted') !== '1');
   const finishBoot = useCallback(() => { sessionStorage.setItem('hky-booted', '1'); setIsLoading(false); }, []);
-  const [dark, setDark] = useState(() => { const stored = localStorage.getItem('hky-theme'); return stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; });
+  const [dark, setDark] = useState(() => localStorage.getItem('hky-theme-v2') !== 'light');
   const [menuOpen, setMenuOpen] = useState(false); const [active, setActive] = useState('home'); const [filter, setFilter] = useState('All'); const [selectedProject, setSelectedProject] = useState(null); const [scrolled, setScrolled] = useState(false);
   const { scrollY, scrollYProgress } = useScroll(); const progressScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
   useMotionValueEvent(scrollY, 'change', (latest) => { const next = latest > 32; setScrolled((current) => current === next ? current : next); });
-  useEffect(() => { document.documentElement.classList.toggle('dark', dark); localStorage.setItem('hky-theme', dark ? 'dark' : 'light'); }, [dark]);
-  useEffect(() => { const stored = localStorage.getItem('hky-theme'); if (stored) return undefined; const media = window.matchMedia('(prefers-color-scheme: dark)'); const change = (event) => setDark(event.matches); media.addEventListener('change', change); return () => media.removeEventListener('change', change); }, []);
+  useEffect(() => { document.documentElement.classList.toggle('dark', dark); localStorage.setItem('hky-theme-v2', dark ? 'dark' : 'light'); }, [dark]);
   useEffect(() => { const sections = ['home', 'about', 'experience', 'work', 'stack', 'github', 'blog', 'contact'].map((id) => document.getElementById(id)).filter(Boolean); const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); }), { rootMargin: '-25% 0px -60% 0px' }); sections.forEach((section) => observer.observe(section)); return () => observer.disconnect(); }, [isLoading]);
   const border = 'border-app-line'; const muted = 'text-app-muted';
   if (isLoading) return <BootLoader onDone={finishBoot} />;
