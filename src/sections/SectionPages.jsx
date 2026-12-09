@@ -1,9 +1,10 @@
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { FiFileText, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FaXTwitter } from 'react-icons/fa6';
 import { aboutContent } from '../../data/aboutData.js';
 import { profile } from '../../data/profileData.js';
 import { projects } from '../../data/projectsData.js';
 import { experience } from '../../data/experienceData.js';
-import { FullScreenScrollFX } from '../components/ui/full-screen-scroll-fx.jsx';
 import * as UI from '../portfolio-primitives.jsx';
 import { motionDuration, motionEase } from '../lib/animation.js';
 import { cn } from '../lib/cn.js';
@@ -17,8 +18,42 @@ const workflow = [
   ['04', 'Iterate', 'Learn from real usage and improve what matters most.', 'refresh'],
 ];
 
+const heroSocials = [
+  ['GitHub', profile.githubUrl, FiGithub],
+  ['LinkedIn', profile.linkedinUrl, FiLinkedin],
+  ['X', profile.xUrl, FaXTwitter],
+  ['Email', `mailto:${profile.email}`, FiMail],
+  ['Resume', profile.resumeUrl, FiFileText],
+];
+
 export function HomePage() {
-  return <section id="home" className="hero-section"><FullScreenScrollFX sections={UI.heroScenes}>{({ section }) => <><HeroBackdrop /><div className="page-grid hero-inner"><div className="hero-copy"><AnimatePresence mode="wait" initial={false}><motion.div key={section.id} className="hero-scene-copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease: easeOut }}><motion.span className="status-chip hero-chip" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: easeOut }}><span className="status-dot" />Open to new work · {profile.location}</motion.span><HeroHeadline words={section.headline} /><motion.p className="hero-role" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.3 }}><ScrambleText>{section.role}</ScrambleText><span className="typing-caret" /></motion.p><motion.p className="hero-intro" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.4, ease: easeOut }}>{section.intro}</motion.p><motion.div className="hero-actions" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.5, ease: easeOut }}><MagneticButton href="#work" className="button-primary" onClick={() => trackEvent('Contact', { destination: 'projects' })}>View projects <Icon name="arrow" size={16} /></MagneticButton><MagneticButton href="#contact" className="button-ghost" onClick={() => trackEvent('Contact', { destination: 'contact' })}>Contact me <Icon name="arrow" size={15} /></MagneticButton></motion.div><ul className="hero-facts">{[['10–15', 'projects delivered'], [experience[0].role, `@ ${experience[0].company}`], ['MERN + AI', 'core stack']].map(([value, label], index) => <motion.li key={label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.62 + index * 0.08, ease: easeOut }}><strong>{value}</strong><span>{label}</span></motion.li>)}</ul></motion.div></AnimatePresence></div><PhotoBlock /></div><HeroTechMarquee items={section.tech} /></>}</FullScreenScrollFX></section>;
+  const reduceMotion = useReducedMotion();
+  const rise = (delay, y = 16) => (reduceMotion ? {} : { initial: { opacity: 0, y }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay, ease: easeOut } });
+  return <section id="home" className="hero-v2">
+    <HeroBackdropStatic />
+    <div className="hero-v2-inner">
+      <h1 className="hero-v2-name" aria-label={profile.name}>
+        <motion.span className="hero-v2-first" initial={reduceMotion ? false : { opacity: 0, y: 40, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.9, ease: easeOut }}>Himanshu</motion.span>{' '}
+        <motion.span className="hero-v2-last" initial={reduceMotion ? false : { opacity: 0, y: 40, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.9, delay: 0.12, ease: easeOut }}>Yadav</motion.span>
+      </h1>
+      <motion.div className="hero-v2-photo" initial={reduceMotion ? false : { opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, delay: 0.25, ease: easeOut }}>
+        <img src={UI.photo} alt={`Portrait of ${profile.name}`} width="1254" height="1254" loading="eager" />
+      </motion.div>
+      <div className="hero-v2-copy">
+        <motion.span className="status-chip hero-chip" {...rise(0.45, 10)}><span className="status-dot" />Open to new work · {profile.location}</motion.span>
+        <motion.h2 className="hero-v2-role" {...rise(0.55)}>Full-Stack &amp; AI<br />Software Engineer</motion.h2>
+        <motion.p className="hero-v2-tag" {...rise(0.65, 10)}><ScrambleText>I automate the boring stuff ;)</ScrambleText><span className="typing-caret" /></motion.p>
+        <motion.div className="hero-actions" {...rise(0.75, 12)}><MagneticButton href="#work" className="button-primary" onClick={() => trackEvent('Contact', { destination: 'projects' })}>View projects <Icon name="arrow" size={16} /></MagneticButton><MagneticButton href="#contact" className="button-ghost" onClick={() => trackEvent('Contact', { destination: 'contact' })}>Contact me <Icon name="arrow" size={15} /></MagneticButton></motion.div>
+      </div>
+      <ul className="hero-v2-socials" aria-label="Social links">
+        {heroSocials.map(([label, href, SocialIcon], index) => <motion.li key={label} {...(reduceMotion ? {} : { initial: { opacity: 0, x: 16 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.45, delay: 0.6 + index * 0.07, ease: easeOut } })}><a href={href} target={href.startsWith('mailto') ? undefined : '_blank'} rel="noreferrer" aria-label={label} title={label}><SocialIcon aria-hidden="true" /></a></motion.li>)}
+      </ul>
+    </div>
+  </section>;
+}
+
+function HeroBackdropStatic() {
+  return <div className="hero-v2-backdrop" aria-hidden="true"><div className="hero-grid" /><div className="hero-orb hero-orb-one" /><div className="hero-orb hero-orb-two" /></div>;
 }
 
 export function AboutPage() {
