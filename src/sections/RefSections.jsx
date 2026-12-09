@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { FiArrowUpRight, FiFileText, FiGithub, FiGlobe, FiLinkedin, FiMail, FiBox } from 'react-icons/fi';
-import { FaXTwitter } from 'react-icons/fa6';
-import { SiDocker, SiFastapi, SiGit, SiJavascript, SiLangchain, SiLinux, SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si';
+import { FiArrowUpRight, FiGithub, FiGlobe, FiLinkedin, FiMail, FiBox } from 'react-icons/fi';
+import { FaMedium, FaXTwitter } from 'react-icons/fa6';
+import { SiSubstack, SiDocker, SiFastapi, SiGit, SiJavascript, SiLangchain, SiLinux, SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si';
 import { aboutContent } from '../../data/aboutData.js';
 import { blogUrl, posts } from '../../data/blogData.js';
 import { experience } from '../../data/experienceData.js';
@@ -17,7 +17,8 @@ export const socials = [
   ['X', profile.xUrl, FaXTwitter],
   ['GitHub', profile.githubUrl, FiGithub],
   ['LinkedIn', profile.linkedinUrl, FiLinkedin],
-  ['Resume', profile.resumeUrl, FiFileText],
+  ['Medium', 'https://medium.com/@iamhimanshudotin', FaMedium],
+  ['Substack', 'https://iamhimanshu108.substack.com', SiSubstack],
   ['Email', `mailto:${profile.email}`, FiMail],
 ];
 
@@ -96,18 +97,17 @@ export function RefHero() {
 
 export function RefAbout() {
   const facts = [
-    ['Currently', `${experience[0].role} at ${experience[0].company}`],
+    ['Currently', `${experience[0].role} @ ${experience[0].company}`],
     ['Based in', profile.location],
-    ['Focus', 'Full-stack apps, AI systems and automation'],
-    ['Status', 'Open to freelance and full-time roles'],
+    ['Focus', 'Full-stack & AI'],
+    ['Status', 'Open to work'],
   ];
-  return <section id="about" className="r-section">
-    <div className="r-wrap r-split">
-      <SectionHead path="about" title="A bit about me" sub="Who I am and how I like to work." />
-      <div className="r-split-body">
-        <BlurIn className="r-prose"><p>{aboutContent.workSummary}</p><p>{aboutContent.approach}</p></BlurIn>
-        <BlurIn delay={0.1}><dl className="r-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></BlurIn>
-      </div>
+  return <section id="about" className="r-section r-about">
+    <div className="r-wrap">
+      <BlurIn><ScrambleLabel text="~/about" /></BlurIn>
+      <BlurIn delay={0.05} as="h2" className="r-about-lead">I build web apps, AI tools and automations <span>that take repetitive work off people’s plates.</span></BlurIn>
+      <BlurIn delay={0.1} as="p" className="r-about-sub">Full-stack developer working with React, Next.js, Node.js and Python.</BlurIn>
+      <BlurIn delay={0.15}><dl className="r-about-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></BlurIn>
     </div>
   </section>;
 }
