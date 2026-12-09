@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { FiArrowUpRight, FiGithub, FiGlobe, FiLinkedin, FiMail, FiBox } from 'react-icons/fi';
+import { FiArrowUp, FiArrowUpRight, FiGithub, FiGlobe, FiLinkedin, FiMail, FiBox } from 'react-icons/fi';
 import { FaMedium, FaXTwitter } from 'react-icons/fa6';
 import { SiSubstack, SiDocker, SiFastapi, SiGit, SiJavascript, SiLangchain, SiLinux, SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si';
 import { aboutContent } from '../../data/aboutData.js';
@@ -288,6 +288,7 @@ export function RefFooter() {
     <div className="r-wrap">
       <span>© 2026 {profile.name}</span>
       <ul>{socials.map(([label, href, I]) => <li key={label}><a href={href} {...ext(href)} aria-label={label} title={label}><I aria-hidden="true" /></a></li>)}</ul>
+      <button type="button" className="r-btn r-btn-dark r-top-btn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Back to top <FiArrowUp aria-hidden="true" /></button>
     </div>
   </footer>;
 }
