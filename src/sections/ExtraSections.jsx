@@ -10,40 +10,49 @@ const { Reveal } = UI;
 /* ---------- Boot-style loading screen ---------- */
 
 const bootLines = [
-  ':: running early hook [udev]',
-  ':: running hook [keymap]',
-  ':: mounting /home/himanshu',
-  '[  OK  ] Started node.service - JavaScript runtime.',
-  '[  OK  ] Started python.service - FastAPI workers.',
-  '[  OK  ] Started docker.service - Container engine.',
-  '[  OK  ] Started agents.service - Agentic AI workflows.',
-  '[  OK  ] Reached target portfolio.target.',
-  '',
-  `${profile.githubUsername} login: guest`,
-  'Welcome. Loading ~/himanshu ...',
+  [0.012, 'info', 'Booting himanshu-os 2026.12 (x86_64)'],
+  [0.087, 'info', 'Mounting /home/himanshu'],
+  [0.164, 'ok', 'Started node.service — JavaScript runtime'],
+  [0.231, 'ok', 'Started python.service — FastAPI workers'],
+  [0.302, 'ok', 'Started docker.service — container engine'],
+  [0.389, 'ok', 'Started agents.service — agentic AI workflows'],
+  [0.457, 'ok', 'Loaded projects, experience and stack'],
+  [0.521, 'ok', 'Reached target portfolio.target'],
 ];
 
 export function BootLoader({ onDone }) {
   const reduceMotion = useReducedMotion();
   const [count, setCount] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+  const total = bootLines.length + 1;
+  const progress = Math.min(100, Math.round((count / total) * 100));
 
   useEffect(() => {
     if (reduceMotion) { onDone(); return undefined; }
-    const skip = () => onDone();
+    const skip = () => setLeaving(true);
     window.addEventListener('keydown', skip);
     window.addEventListener('pointerdown', skip);
     return () => { window.removeEventListener('keydown', skip); window.removeEventListener('pointerdown', skip); };
   }, [onDone, reduceMotion]);
 
   useEffect(() => {
-    if (count >= bootLines.length) { const t = setTimeout(onDone, 450); return () => clearTimeout(t); }
-    const t = setTimeout(() => setCount((c) => c + 1), count < 3 ? 90 : 140);
+    if (leaving) { const t = setTimeout(onDone, 320); return () => clearTimeout(t); }
+    if (count >= total) { const t = setTimeout(() => setLeaving(true), 520); return () => clearTimeout(t); }
+    const t = setTimeout(() => setCount((c) => c + 1), count === 0 ? 220 : 150);
     return () => clearTimeout(t);
-  }, [count, onDone]);
+  }, [count, total, leaving, onDone]);
 
-  return <div className="boot-loader" role="status" aria-label="Loading portfolio">
-    <pre>{bootLines.slice(0, count).map((line, i) => <div key={i}>{line.startsWith('[  OK  ]') ? <><span className="boot-ok">[  OK  ]</span>{line.slice(8)}</> : line}</div>)}<span className="boot-caret" /></pre>
-    <p className="boot-skip">press any key to skip</p>
+  return <div className={`boot-loader${leaving ? ' is-leaving' : ''}`} role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div className="boot-glow" aria-hidden="true" />
+    <div className="boot-window">
+      <div className="boot-bar"><span /><span /><span /><em>guest@himanshu: ~</em></div>
+      <div className="boot-body">
+        <pre>{bootLines.slice(0, count).map(([time, kind, text]) => <div key={text} className="boot-line"><span className="boot-time">[{time.toFixed(3).padStart(7, ' ')}]</span>{kind === 'ok' ? <span className="boot-ok"> OK </span> : <span className="boot-info"> :: </span>}{text}</div>)}{count >= total && <div className="boot-line boot-welcome"><span className="boot-prompt">guest@himanshu</span>:<span className="boot-path">~</span>$ open portfolio</div>}<span className="boot-caret" /></pre>
+        <div className="boot-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>
+        <div className="boot-meta"><span>{count >= total ? 'Ready' : 'Loading ~/himanshu'}</span><span>{progress}%</span></div>
+      </div>
+    </div>
+    <p className="boot-skip"><kbd>any key</kbd> or tap to skip</p>
   </div>;
 }
 

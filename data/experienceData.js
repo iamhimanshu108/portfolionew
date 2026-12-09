@@ -5,8 +5,8 @@ export const experience = [
     company: "BizSkill",
     period: "Jul 2025 – Present",
     highlights: [
-      "Built responsive dashboards used by [X] internal users.",
-      "Automated reporting workflows, reducing manual effort by [X]%.",
+      "Built responsive dashboards used daily by internal teams.",
+      "Automated reporting workflows to cut down manual, repetitive work.",
     ],
   },
   {
@@ -15,8 +15,8 @@ export const experience = [
     company: "BizSkill",
     period: "May 2025 – Jul 2025",
     highlights: [
-      "Shipped frontend features across [X] projects.",
-      "Streamlined team handoffs with Git-based workflows, reducing rework by [X]%.",
+      "Built React frontends, backend services, and REST APIs across 10–15 projects.",
+      "Streamlined team handoffs with Git-based workflows to reduce rework.",
     ],
   },
 ];
