@@ -229,7 +229,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .timeline-item h3 { margin: 12px 0; font-family: var(--font-display); font-size: clamp(1.35rem, 2vw, 2rem); letter-spacing: -.04em; }
 .timeline-item h3 em { color: var(--accent); font-family: var(--font-body); font-size: .7em; font-style: normal; font-weight: 400; }
 .timeline-item ul { display: grid; gap: 7px; margin: 0; padding-left: 18px; color: var(--panel-muted); font-size: 14px; }
-.how-work { grid-column: 9 / span 4; padding: 26px; border: 1px solid var(--panel-border); background: color-mix(in srgb, var(--surface) 30%, transparent); }
+.how-work { grid-column: 9 / span 4; padding: 26px; border: 1px solid var(--panel-border); background: color-mix(in srgb, var(--panel-text) 4%, transparent); }
 .how-work h3 { margin: 20px 0 28px; font-family: var(--font-display); font-size: 27px; letter-spacing: -.05em; line-height: 1; }
 .workflow-grid { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .workflow-line { position: absolute; top: 30px; left: 16%; width: 68%; height: 1px; transform-origin: left; background: var(--accent); opacity: .6; }
@@ -237,7 +237,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .workflow-icon { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 20px; border: 1px solid var(--accent); color: var(--accent); }
 .workflow-number { float: right; color: var(--panel-muted); font-family: var(--font-mono); font-size: 10px; }
 .workflow-card h4 { margin: 0; font-family: var(--font-display); font-size: 17px; }
-.workflow-card p { margin: 8px 0 0; color: var(--panel-muted); font-size: 12px; line-height: 1.45; }
+.workflow-card p { margin: 8px 0 0; color: var(--panel-muted); font-size: 13px; line-height: 1.45; }
 
 .contact-section { padding-bottom: 112px; }
 .contact-section:not(.contact-section-polished) { display: none; }
@@ -446,6 +446,18 @@ a.blog-item:hover h3, a.blog-item:hover .blog-arrow { color: var(--accent); }
 .blog-tags span { padding: 3px 8px; border: 1px solid var(--border); color: var(--muted); font-family: var(--font-mono); font-size: 10px; white-space: nowrap; }
 .blog-arrow { color: var(--muted); font-size: 18px; transition: color 160ms ease; }
 div.blog-item .blog-arrow { opacity: .35; }
+
+/* Typography polish: readable small labels and body copy */
+.hero-tech-label, .quick-facts-heading, .quick-facts dt, .stat-block span, .projects-toolbar > span, .project-meta, .timeline-header, .workflow-number, .site-footer, .modal-detail-grid span, .photo-caption, .hero-tech-track span { font-size: 11px; letter-spacing: .03em; }
+.stack-marquee-item, .blog-tags span, .project-actions a { font-size: 11px; }
+.quick-facts dd { font-size: 13px; }
+.about-skill-card p { font-size: 13px; line-height: 1.5; }
+.about-body p { max-width: 62ch; line-height: 1.75; }
+.hero-intro { max-width: 34rem; line-height: 1.6; }
+.timeline-item ul { font-size: 15px; line-height: 1.6; }
+.workflow-card p, .project-content p { line-height: 1.55; }
+.section-heading-copy p, .contact-section-polished .contact-intro { line-height: 1.7; }
+.gh-stat span, .gh-card-head { font-size: 12px; }
 
 @media (max-width: 900px) {
   .gh-stat { grid-column: span 6; }

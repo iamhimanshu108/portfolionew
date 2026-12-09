@@ -5,7 +5,7 @@ export const projects = [
     fileName: "Ats_score_analyzer.ts",
     status: "Deployed",
     description:
-      "AI-powered resume evaluation that compares a candidate's resume with a job description and returns compatibility scores, missing skills, and actionable suggestions.",
+      "An AI-powered resume checker that compares a resume with a job description and returns a match score, missing skills, and practical suggestions.",
     technologies: ["React", "Generative AI", "TypeScript", "Tailwind CSS"],
     repoUrl: "https://github.com/iamhimanshu108/ats-score-analyzer",
     liveUrl: "https://www.iamhimanshu.in/ats-score-analyzer",
@@ -18,7 +18,7 @@ export const projects = [
     fileName: "Automation_router.py",
     status: "Deployed",
     description:
-      "Trigger-based automation workflows connecting WhatsApp, Telegram, email, AppSheet, and Google Sheets with Python, FastAPI, Node.js, and Docker.",
+      "Trigger-based workflows that connect WhatsApp, Telegram, email, AppSheet, and Google Sheets, built with Python, FastAPI, Node.js, and Docker.",
     technologies: ["Python", "FastAPI", "Workflow Automation", "Docker"],
     repoUrl: "https://github.com/iamhimanshu108/automation-router",
     liveUrl: "https://www.iamhimanshu.in/automation-router",
@@ -31,7 +31,7 @@ export const projects = [
     fileName: "Crypto_tracker.ts",
     status: "Deployed",
     description:
-      "Cryptocurrency tracking interface with live market prices, trend charts, sentiment metrics, and personal watchlists using the CoinGecko API.",
+      "A cryptocurrency tracker with live prices, trend charts, sentiment metrics, and personal watchlists, powered by the CoinGecko API.",
     technologies: ["React", "TypeScript", "Tailwind CSS", "CoinGecko API"],
     repoUrl: "https://github.com/iamhimanshu108/crypto-tracker",
     liveUrl: "https://www.iamhimanshu.in/crypto-tracker",
@@ -44,7 +44,7 @@ export const projects = [
     fileName: "Weather_dashboard.ts",
     status: "Deployed",
     description:
-      "Weather forecasts with alerts, historical climate context, and location-aware conditions using the OpenWeather API.",
+      "A weather dashboard with forecasts, alerts, historical climate context, and location-aware conditions, powered by the OpenWeather API.",
     technologies: ["React", "TypeScript", "Tailwind CSS", "OpenWeather API"],
     repoUrl: "https://github.com/iamhimanshu108/weather-dashboard",
     liveUrl: "https://www.iamhimanshu.in/weather-dashboard",
