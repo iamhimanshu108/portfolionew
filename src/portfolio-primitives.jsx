@@ -11,7 +11,7 @@ import {
 } from 'motion/react';
 import { gsap } from 'gsap';
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
-import { FiBox } from 'react-icons/fi';
+import { FiBox, FiMoon, FiSun } from 'react-icons/fi';
 import { SiDocker, SiFastapi, SiGit, SiJavascript, SiLangchain, SiLinux, SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si';
 import { aboutContent } from '../data/aboutData.js';
 import { experience } from '../data/experienceData.js';
@@ -109,7 +109,7 @@ export function PhotoBlock() {
   return <div className="photo-float"><motion.div className="photo-frame" style={{ x, y, rotate }} onPointerMove={move} onPointerLeave={() => { x.set(0); y.set(0); rotate.set(0); }}><img className="absolute inset-0 size-full object-cover grayscale" src={photo} alt="Portrait of Himanshu Yadav" width="1254" height="1254" loading="eager" /><motion.img className="absolute inset-0 size-full object-cover" src={photo} alt="" width="1254" height="1254" loading="eager" initial={{ opacity: 0 }} whileHover={{ opacity: 1 }} transition={{ duration: 0.2 }} /><motion.span className="absolute inset-0 z-10 bg-accent" initial={{ y: 0 }} animate={{ y: ready ? '-100%' : 0 }} transition={{ duration: 0.7, ease: easeOut }} onAnimationComplete={() => setReady(true)} aria-hidden="true" /><span className="photo-caption">/ 01 — Himanshu Yadav</span></motion.div></div>;
 }
 
-export function ThemeIcon({ dark }) { return <Icon name={dark ? 'moon' : 'sun'} size={17} />; }
+export function ThemeIcon({ dark }) { return dark ? <FiSun aria-hidden="true" size={17} /> : <FiMoon aria-hidden="true" size={17} />; }
 
 export function ScrambleText({ children, className }) {
   const ref = useRef(null);
