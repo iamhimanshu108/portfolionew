@@ -28,7 +28,7 @@ gsap.registerPlugin(ScrambleTextPlugin);
 
 export const photo = new URL('../data/My.png', import.meta.url).href;
 export const easeOut = motionEase;
-export const navItems = [['Experience', '#experience'], ['Projects', '#work'], ['Stack', '#stack'], ['GitHub', '#github'], ['Blog', '#blog'], ['Contact', '#contact']];
+export const navItems = [['About', '#about'], ['Experience', '#experience'], ['Projects', '#work'], ['Stack', '#stack'], ['GitHub', '#github'], ['Blog', '#blog'], ['Contact', '#contact']];
 export const heroScenes = [
   { id: 'identity', label: '01 / Himanshu Yadav', headline: [['Himanshu', false], ['Yadav', true]], role: 'Full-Stack & AI Developer', intro: 'I design and build web products, AI tools, and automations that make everyday work simpler.', tech: ['React', 'Next.js', 'Node.js', 'Python', 'AI Systems'], background: 'radial-gradient(circle at 78% 34%, color-mix(in srgb, var(--hero-accent) 18%, transparent), transparent 28%), linear-gradient(135deg, var(--hero-bg), color-mix(in srgb, var(--hero-bg) 78%, var(--hero-accent-2) 8%))' },
   { id: 'scroll', label: '02 / Scroll', headline: [['I build', false], ['useful products.', true]], role: 'Product Engineer', intro: 'Fast, dependable interfaces designed around the people who use them.', tech: ['React', 'Next.js', 'TypeScript', 'Product Systems', 'UX'], background: 'radial-gradient(circle at 22% 68%, color-mix(in srgb, var(--hero-accent-2) 18%, transparent), transparent 32%), linear-gradient(135deg, color-mix(in srgb, var(--hero-bg) 88%, var(--hero-accent) 7%), var(--hero-bg))' },
