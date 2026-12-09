@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { aboutContent } from '../../data/aboutData.js';
 import { profile } from '../../data/profileData.js';
 import { projects } from '../../data/projectsData.js';
+import { experience } from '../../data/experienceData.js';
 import { FullScreenScrollFX } from '../components/ui/full-screen-scroll-fx.jsx';
 import * as UI from '../portfolio-primitives.jsx';
 import { motionDuration, motionEase } from '../lib/animation.js';
@@ -21,7 +22,7 @@ export function HomePage() {
 }
 
 export function AboutPage() {
-  return <section id="about" className="section-block about-section"><div className="page-grid about-layout"><div className="about-main"><Reveal><span className="eyebrow">~/about</span><AboutHeading /></Reveal><Reveal delay={0.12} className="about-body"><p>{aboutContent.workSummary}</p></Reveal></div><aside className="about-aside"><AboutSkills /><Reveal delay={0.2} className="quick-facts"><div className="quick-facts-heading"><span>Quick facts</span><span>///</span></div><dl><div><dt>Location</dt><dd>{profile.location}</dd></div><div><dt>Focus</dt><dd>Full-stack &amp; AI systems</dd></div><div><dt>Stack</dt><dd>React · Next · Node · Python</dd></div><div><dt>Availability</dt><dd className="fact-available"><span className="status-dot" />Open to new work</dd></div></dl></Reveal></aside></div></section>;
+  return <section id="about" className="section-block about-section"><div className="page-grid about-layout"><div className="about-main"><Reveal><span className="eyebrow">~/about</span><AboutHeading /></Reveal><Reveal delay={0.12} className="about-body"><p>{aboutContent.workSummary}</p><p>{aboutContent.approach}</p></Reveal><Reveal delay={0.16} className="about-highlights">{[[String(projects.length).padStart(2, '0'), 'Projects shipped'], ['2025', 'Building professionally since'], [String(experience.length).padStart(2, '0'), 'Roles at BizSkill']].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</Reveal><Reveal delay={0.2} className="about-stack">{aboutContent.stack.map((item) => <span key={item}>{item}</span>)}</Reveal><Reveal delay={0.24} className="about-actions"><MagneticButton href={profile.resumeUrl} target="_blank" rel="noreferrer" className="button-primary" onClick={() => trackEvent('Resume click')}>View resume <Icon name="external" size={15} /></MagneticButton><MagneticButton href="#contact" className="button-ghost">Let’s talk <Icon name="arrow" size={15} /></MagneticButton></Reveal></div><aside className="about-aside"><AboutSkills /><Reveal delay={0.2} className="quick-facts"><div className="quick-facts-heading"><span>Quick facts</span><span>///</span></div><dl><div><dt>Role</dt><dd>{experience[0].role} @ {experience[0].company}</dd></div><div><dt>Location</dt><dd>{profile.location}</dd></div><div><dt>Focus</dt><dd>Full-stack &amp; AI systems</dd></div><div><dt>Stack</dt><dd>React · Next · Node · Python</dd></div><div><dt>Availability</dt><dd className="fact-available"><span className="status-dot" />Open to new work</dd></div></dl></Reveal></aside></div></section>;
 }
 
 export function StackPage() {
