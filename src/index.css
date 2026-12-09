@@ -362,7 +362,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .hero-tech { display: block; padding-bottom: 22px; }
   .hero-tech-label { display: block; margin-bottom: 8px; }
   .hero-footnote { flex-wrap: wrap; margin-top: 32px; }
-  .photo-float { width: min(56vw, 220px); margin: 40px 0 0 auto; }
+  .photo-float { width: min(64vw, 240px); margin: 40px auto 0; justify-self: center; }
   .section-block, .contact-section { padding: 64px 0; }
   .section-heading { display: block; }
   .section-heading-copy { margin-top: 32px; }
