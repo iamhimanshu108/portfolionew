@@ -81,7 +81,7 @@ export function GitHubPage() {
     [user?.followers ?? '—', 'Followers', FiUsers],
     [since ?? '—', 'On GitHub since', FiBookOpen],
   ];
-  return <section id="github" className="section-block section-dark github-section">
+  return <section id="github" className="section-block github-section">
     <div className="page-grid section-heading">
       <Reveal><span className="eyebrow">~/github</span><h2>Shipping in<br /><span className="gradient-text">public.</span></h2></Reveal>
       <Reveal delay={0.08} className="section-heading-copy"><p>Live numbers from my GitHub profile, plus a year of contributions.</p></Reveal>
