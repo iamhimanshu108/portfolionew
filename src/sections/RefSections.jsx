@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { FiArrowUp, FiArrowUpRight, FiDownload, FiGithub, FiGlobe, FiLinkedin, FiMail, FiBox } from 'react-icons/fi';
 import { FaMedium, FaXTwitter } from 'react-icons/fa6';
 import { SiSubstack, SiDocker, SiFastapi, SiGit, SiJavascript, SiLangchain, SiLinux, SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si';
@@ -120,7 +120,25 @@ function TypeCycle({ lines, delay = 1.1 }) {
 
 function SplitName({ word, delay, className }) {
   const reduce = useReducedMotion();
-  return <span className={className}>{[...word].map((ch, i) => <motion.span key={i} className="r-hero-char" aria-hidden="true" initial={reduce ? false : { opacity: 0, y: '0.6em', rotateX: -70, filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)' }} transition={{ duration: 0.9, delay: delay + i * 0.045, ease }}>{ch}</motion.span>)}</span>;
+  return <span className={className}>{[...word].map((ch, i) => <motion.span key={i} className="r-hero-char" aria-hidden="true" initial={reduce ? false : { opacity: 0, y: '0.6em', rotateX: -70, filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)' }} transition={{ duration: 0.9, delay: delay + i * 0.045, ease }}><span className="r-hero-glyph">{ch}</span></motion.span>)}</span>;
+}
+
+function HeroPhoto({ enterProps }) {
+  const reduce = useReducedMotion();
+  const rx = useMotionValue(0); const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 160, damping: 18 }); const sry = useSpring(ry, { stiffness: 160, damping: 18 });
+  const move = (e) => {
+    if (reduce || e.pointerType === 'touch') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5; const py = (e.clientY - r.top) / r.height - 0.5;
+    ry.set(px * 14); rx.set(-py * 10);
+    e.currentTarget.style.setProperty('--px', `${(px + 0.5) * 100}%`); e.currentTarget.style.setProperty('--py', `${(py + 0.5) * 100}%`);
+  };
+  const leave = () => { rx.set(0); ry.set(0); };
+  return <motion.div className="r-hero-photo-tilt" {...enterProps} style={reduce ? undefined : { rotateX: srx, rotateY: sry }} onPointerMove={move} onPointerLeave={leave}>
+    <img src={photo} alt={`Portrait of ${profile.name}`} width="1254" height="1254" loading="eager" />
+    <span className="r-hero-photo-shine" aria-hidden="true" />
+  </motion.div>;
 }
 
 export function RefHero() {
@@ -147,7 +165,7 @@ export function RefHero() {
       <SplitName word={rest.join(' ')} delay={0.3} />
     </motion.h1>
     <motion.div className="r-hero-photo" style={reduce ? undefined : { y: photoY }}>
-      <motion.img {...enter(0.45, { y: 60, scale: 1.04 })} src={photo} alt={`Portrait of ${profile.name}`} width="1254" height="1254" loading="eager" />
+      <HeroPhoto enterProps={enter(0.45, { y: 60, scale: 1.04 })} />
     </motion.div>
     <div className="r-hero-copy">
       <motion.span className="r-hero-status" {...enter(0.6, { y: 12 })}><span className="r-pulse" aria-hidden="true" />Open to work</motion.span>
