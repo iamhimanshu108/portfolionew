@@ -34,7 +34,7 @@ export function HomePage() {
     <div className="hero-v2-inner">
       <h1 className="hero-v2-name" aria-label={profile.name}>
         <motion.span className="hero-v2-first" initial={reduceMotion ? false : { opacity: 0, y: 40, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.9, ease: easeOut }}>Himanshu</motion.span>{' '}
-        <motion.span className="hero-v2-last" initial={reduceMotion ? false : { opacity: 0, y: 40, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.9, delay: 0.12, ease: easeOut }}>Yadav</motion.span>
+        <motion.span className="hero-v2-last" initial={reduceMotion ? false : { opacity: 0, y: 40, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.9, delay: 0.12, ease: easeOut }}>Kumar</motion.span>
       </h1>
       <motion.div className="hero-v2-photo" initial={reduceMotion ? false : { opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, delay: 0.25, ease: easeOut }}>
         <img src={UI.photo} alt={`Portrait of ${profile.name}`} width="1254" height="1254" loading="eager" />

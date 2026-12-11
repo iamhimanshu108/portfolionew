@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { FiArrowUp, FiArrowUpRight, FiGithub, FiGlobe, FiLinkedin, FiMail, FiBox } from 'react-icons/fi';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { FiArrowUp, FiArrowUpRight, FiDownload, FiGithub, FiGlobe, FiLinkedin, FiMail, FiBox } from 'react-icons/fi';
 import { FaMedium, FaXTwitter } from 'react-icons/fa6';
 import { SiSubstack, SiDocker, SiFastapi, SiGit, SiJavascript, SiLangchain, SiLinux, SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si';
 import { aboutContent } from '../../data/aboutData.js';
@@ -92,25 +92,94 @@ function Pill({ name }) {
 
 /* ---------- Hero ---------- */
 
+const roles = ['I automate the boring stuff ;)', 'I build full-stack web apps.', 'I ship AI tools that save time.', 'I turn spreadsheets into dashboards.'];
+
+function TypeCycle({ lines, delay = 1.1 }) {
+  const reduce = useReducedMotion();
+  const [text, setText] = useState(reduce ? lines[0] : '');
+  useEffect(() => {
+    if (reduce) return undefined;
+    let line = 0; let i = 0; let deleting = false; let timer;
+    const tick = () => {
+      const full = lines[line];
+      if (!deleting) {
+        i += 1; setText(full.slice(0, i));
+        if (i === full.length) { deleting = true; timer = setTimeout(tick, 2200); return; }
+        timer = setTimeout(tick, 48 + Math.random() * 40);
+      } else {
+        i -= 1; setText(full.slice(0, i));
+        if (i === 0) { deleting = false; line = (line + 1) % lines.length; timer = setTimeout(tick, 380); return; }
+        timer = setTimeout(tick, 22);
+      }
+    };
+    timer = setTimeout(tick, delay * 1000);
+    return () => clearTimeout(timer);
+  }, [lines, delay, reduce]);
+  return <span className="r-type" aria-label={lines[0]}><span aria-hidden="true">{text}</span><span className="r-caret" aria-hidden="true" /></span>;
+}
+
+function SplitName({ word, delay, className }) {
+  const reduce = useReducedMotion();
+  return <span className={className}>{[...word].map((ch, i) => <motion.span key={i} className="r-hero-char" aria-hidden="true" initial={reduce ? false : { opacity: 0, y: '0.6em', rotateX: -70, filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)' }} transition={{ duration: 0.9, delay: delay + i * 0.045, ease }}><span className="r-hero-glyph">{ch}</span></motion.span>)}</span>;
+}
+
+function HeroPhoto({ enterProps }) {
+  const reduce = useReducedMotion();
+  const rx = useMotionValue(0); const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 160, damping: 18 }); const sry = useSpring(ry, { stiffness: 160, damping: 18 });
+  const move = (e) => {
+    if (reduce || e.pointerType === 'touch') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5; const py = (e.clientY - r.top) / r.height - 0.5;
+    ry.set(px * 14); rx.set(-py * 10);
+    e.currentTarget.style.setProperty('--px', `${(px + 0.5) * 100}%`); e.currentTarget.style.setProperty('--py', `${(py + 0.5) * 100}%`);
+  };
+  const leave = () => { rx.set(0); ry.set(0); };
+  return <motion.div className="r-hero-photo-tilt" {...enterProps} style={reduce ? undefined : { rotateX: srx, rotateY: sry }} onPointerMove={move} onPointerLeave={leave}>
+    <img src={photo} alt={`Portrait of ${profile.name}`} width="1254" height="1254" loading="eager" />
+    <span className="r-hero-photo-shine" aria-hidden="true" />
+  </motion.div>;
+}
+
 export function RefHero() {
   const reduce = useReducedMotion();
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const nameY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const nameOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, 70]);
   const enter = (delay, from = { y: 30 }) => (reduce ? {} : { initial: { opacity: 0, filter: 'blur(14px)', ...from }, animate: { opacity: 1, filter: 'blur(0px)', x: 0, y: 0, scale: 1 }, transition: { duration: 1, delay, ease } });
-  return <section id="home" className="r-hero">
+  const onMove = (e) => {
+    if (reduce || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    ref.current.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    ref.current.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
+  const [first, ...rest] = profile.name.split(' ');
+  return <section id="home" ref={ref} className="r-hero" onPointerMove={onMove}>
+    <div className="r-hero-grid" aria-hidden="true" />
+    <div className="r-hero-spot" aria-hidden="true" />
     <div className="r-hero-glow" aria-hidden="true" />
-    <h1 className="r-hero-name" aria-label={profile.name}>
-      <motion.span className="is-outline" {...enter(0.05)}>Himanshu</motion.span>{' '}
-      <motion.span {...enter(0.18)}>Yadav</motion.span>
-    </h1>
-    <motion.div className="r-hero-photo" {...enter(0.3, { y: 60, scale: 1.04 })}>
-      <img src={photo} alt={`Portrait of ${profile.name}`} width="1254" height="1254" loading="eager" />
+    <motion.h1 className="r-hero-name" aria-label={profile.name} style={reduce ? undefined : { y: nameY, opacity: nameOpacity }}>
+      <SplitName word={first} delay={0.05} className="is-outline" />{' '}
+      <SplitName word={rest.join(' ')} delay={0.3} />
+    </motion.h1>
+    <motion.div className="r-hero-photo" style={reduce ? undefined : { y: photoY }}>
+      <HeroPhoto enterProps={enter(0.45, { y: 60, scale: 1.04 })} />
     </motion.div>
     <div className="r-hero-copy">
-      <motion.h2 {...enter(0.55, { y: 20 })}>Full-Stack &amp; AI<br />Software Engineer</motion.h2>
-      <motion.p {...enter(0.7, { y: 12 })}>I automate the boring stuff ;)<span className="r-caret" /></motion.p>
+      <motion.span className="r-hero-status" {...enter(0.6, { y: 12 })}><span className="r-pulse" aria-hidden="true" />Open to work</motion.span>
+      <motion.h2 {...enter(0.7, { y: 20 })}>Full-Stack &amp; AI<br />Software Engineer</motion.h2>
+      <motion.p {...enter(0.85, { y: 12 })}><TypeCycle lines={roles} delay={1.6} /></motion.p>
+      <motion.div className="r-hero-ctas" {...enter(1, { y: 12 })}>
+        <a className="r-btn r-btn-light" href={profile.resumeUrl} download={profile.resumeFile} onClick={() => trackEvent('Resume click', { from: 'hero' })}><FiDownload /> Resume</a>
+        <a className="r-btn r-btn-dark" href="#contact">Let’s talk <FiArrowUpRight /></a>
+      </motion.div>
     </div>
     <ul className="r-hero-socials" aria-label="Social links">
-      {socials.map(([label, href, I], i) => <motion.li key={label} {...enter(0.6 + i * 0.07, { x: 16 })}><a href={href} {...ext(href)} aria-label={label} title={label}><I aria-hidden="true" /></a></motion.li>)}
+      {socials.map(([label, href, I], i) => <motion.li key={label} {...enter(0.8 + i * 0.07, { x: 16 })}><a href={href} {...ext(href)} aria-label={label} title={label}><I aria-hidden="true" /></a></motion.li>)}
     </ul>
+    <motion.a href="#about" className="r-scroll-cue" aria-label="Scroll to About" {...enter(1.4, { y: -8 })}><span /></motion.a>
   </section>;
 }
 
@@ -297,7 +366,7 @@ export function RefContact() {
     <div className="r-wrap r-split">
       <div className="r-head-col">
         <SectionHead path="contact" title="Let's work together" sub="Have a project, a role or an idea? Send me a message and I'll get back to you within a day." />
-        <BlurIn delay={0.1} className="r-contact-alt"><span>Prefer email?</span><a href={`mailto:${profile.email}`} onClick={() => trackEvent('Contact', { destination: 'email' })}>{profile.email} <FiArrowUpRight aria-hidden="true" /></a></BlurIn>
+        <BlurIn delay={0.1} className="r-contact-alt"><span>Prefer email?</span><a href={`mailto:${profile.email}`} onClick={() => trackEvent('Contact', { destination: 'email' })}>{profile.email} <FiArrowUpRight aria-hidden="true" /></a><span className="r-contact-alt-gap">Want the details?</span><a href={profile.resumeUrl} download={profile.resumeFile} onClick={() => trackEvent('Resume click', { from: 'contact' })}>Download my resume (PDF) <FiDownload aria-hidden="true" /></a></BlurIn>
       </div>
       <BlurIn delay={0.08} className="r-form"><ContactForm /></BlurIn>
     </div>
